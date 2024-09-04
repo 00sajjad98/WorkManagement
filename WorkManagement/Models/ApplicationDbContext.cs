@@ -4,8 +4,14 @@ using Microsoft.EntityFrameworkCore;
 
 namespace WorkManagement.Models
 {
-    public class ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : IdentityDbContext(options)
+    public class ApplicationDbContext : IdentityDbContext<User,IdentityRole,string>
     {
+
+        public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options) : base(options)
+        {
+
+        }
+
         #region DbSets
 
         public virtual DbSet<Models.Task> Tasks { get; set; }

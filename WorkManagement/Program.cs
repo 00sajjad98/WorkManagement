@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using WorkManagement.Models;
+using WorkManagement.Services.Implementation;
+using WorkManagement.Services.Interfaces;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -19,6 +21,7 @@ builder.Services.AddIdentity<User, IdentityRole>(option =>
     option.Password.RequireLowercase = false;
     option.User.AllowedUserNameCharacters = String.Empty; ;
 }).AddEntityFrameworkStores<ApplicationDbContext>().AddDefaultTokenProviders();
+builder.Services.AddScoped<IAlertService, AlertService>();
 
 var app = builder.Build();
 

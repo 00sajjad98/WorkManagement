@@ -70,7 +70,18 @@
 	<script src="~/assets/js/scripts.bundle.js"></script>
 	<!--end::Global Javascript Bundle-->
 	<!--begin::سفارشی Javascript(used for this page only)-->
-	<script src="~/assets/js/custom/authentication/sign-up/general.js"></script>
+    <script src="~/assets/js/custom/authentication/sign-up/general.js"></script>
+	﻿
+	<script>
+		var message = @((TempData["alert"] is not null) ? Html.Raw(TempData["alert"]) : null);
+		if (message != null) {
+			swal.fire({
+				text: message.text,
+				title: message.title,
+				icon: message.sweetAlertIcon.toString()
+			});
+		}
+	</script>
 	<!--end::سفارشی Javascript-->
 	<!--end::Javascript-->
 </body>

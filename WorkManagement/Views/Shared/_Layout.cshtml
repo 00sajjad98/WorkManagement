@@ -5739,7 +5739,18 @@
 	<script src="~/assets/js/custom/utilities/modals/upgrade-plan.js"></script>
 	<script src="~/assets/js/custom/utilities/modals/new-target.js"></script>
 	<script src="~/assets/js/custom/utilities/modals/new-address.js"></script>
-	<script src="~/assets/js/custom/utilities/modals/users-search.js"></script>
+    <script src="~/assets/js/custom/utilities/modals/users-search.js"></script>
+	﻿
+	<script>
+		var message = @((TempData["alert"] is not null) ? Html.Raw(TempData["alert"]) : null);
+		if (message != null) {
+			swal.fire({
+				text: message.text,
+				title: message.title,
+				icon: message.sweetAlertIcon.toString()
+			});
+		}
+	</script>
 	<!--end::سفارشی Javascript-->
 	<!--end::Javascript-->
 </body>

@@ -14,7 +14,7 @@
 			<!--begin::Wrapper-->
 			<div class="d-flex flex-center flex-column flex-column-fluid pb-15 pb-lg-20">
 				<!--begin::form-->     
-				<form asp-action="View">
+				<form asp-action="SingUp" asp-controller="Authentication">
 					<div asp-validation-summary="ModelOnly" class="text-danger"></div>
 					<!--begin::Heading-->
 					<div class="text-center mb-11">
@@ -120,7 +120,7 @@
 					<!--begin::ثبت نام-->
 					<div class="text-gray-500 text-center fw-semibold fs-6">
 						از قبل اکانت دارید
-						<a href="authentication/layouts/overlay/sign-in.html" class="link-primary fw-semibold">ورود</a>
+						<a asp-controller="Authentication" asp-action="Login" class="link-primary fw-semibold">ورود</a>
 					</div>
 					<!--end::ثبت نام-->
 				</form>

@@ -30,6 +30,7 @@ namespace WorkManagement.ViewModels
 		[Display(Name = "تکرار کلمه عبور")]
 		[Required(AllowEmptyStrings = false, ErrorMessage = "تکرار کلمه عبور نمی تواند خالی باشد")]
 		[MinLength(8, ErrorMessage = "شما کمتر از حد مجاز کاراکتر وارد کرده اید")]
+		[DataType(DataType.Password)]
 		[Compare(nameof(Password),ErrorMessage ="کلمه عبور و تکرار کلمه عبور با هم مطابقت ندارد")]
 		public string ConfirmPassword { get; set; }
 

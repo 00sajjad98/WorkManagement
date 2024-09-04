@@ -1,0 +1,142 @@
+﻿@model WorkManagement.ViewModels.SignUpViewModel
+
+@{
+    ViewData["Title"] = "SingUp";
+    Layout = "~/Views/Shared/_AuthLayout.cshtml";
+}
+
+<!--begin::Body-->
+<div class="d-flex flex-column-fluid flex-lg-row-auto justify-content-center justify-content-lg-end p-12">
+	<!--begin::Wrapper-->
+	<div class="bg-body d-flex flex-column flex-center rounded-4 w-md-600px p-10">
+		<!--begin::Content-->
+		<div class="d-flex flex-center flex-column align-items-stretch h-lg-100 w-md-400px">
+			<!--begin::Wrapper-->
+			<div class="d-flex flex-center flex-column flex-column-fluid pb-15 pb-lg-20">
+				<!--begin::form-->     
+				<form asp-action="View">
+					<div asp-validation-summary="ModelOnly" class="text-danger"></div>
+					<!--begin::Heading-->
+					<div class="text-center mb-11">
+						<!--begin::Title-->
+						<h1 class="text-gray-900 fw-bolder mb-3">ثبت نام</h1>
+						<!--end::Title-->
+						<!--begin::Subtitle-->
+						<!--end::Subtitle=-->
+					</div>
+					<!--begin::Heading-->
+					<!--begin::Login options-->
+					<!--end::Login options-->
+					<!--begin::separator-->
+					<div class="separator separator-content my-14">
+						<span class="w-125px text-gray-500 fw-semibold fs-7"> با ایمیل</span>
+					</div>
+					<!--end::separator-->
+					<!--begin::Input group=-->
+
+					<div class="fv-row mb-8">
+						<!--begin::ایمیل-->
+						<div class="form-group">
+							<label asp-for="UserName" class="control-label"></label>
+							<input asp-for="UserName" class="form-control" />
+							<span asp-validation-for="UserName" class="text-danger"></span>
+						</div>
+@* 						<input type="text" placeholder="نام کاربری" name="userName" autocomplete="off" class="form-control bg-transparent" />
+ *@						<!--end::ایمیل-->
+					</div>
+
+					<div class="fv-row mb-8">
+						<div class="form-group">
+							<label asp-for="EmailAddress" class="control-label"></label>
+							<input asp-for="EmailAddress" class="form-control" />
+							<span asp-validation-for="EmailAddress" class="text-danger"></span>
+						</div>
+					@* 	<!--begin::ایمیل-->
+						<input type="text" placeholder="ایمیل" name="email" autocomplete="off" class="form-control bg-transparent" />
+						<!--end::ایمیل--> *@
+					</div>
+					<!--begin::Input group-->
+					<div class="fv-row mb-8" data-kt-password-meter="true">
+						<!--begin::Wrapper-->
+						<div class="mb-1">
+							<div class="form-group">
+								<label asp-for="Password" class="control-label"></label>
+								<input asp-for="Password" class="form-control" />
+								<span asp-validation-for="Password" class="text-danger"></span>
+							</div>
+							<!--begin::Input wrapper-->
+							@* <div class="position-relative mb-3">
+								<input class="form-control bg-transparent" type="password" placeholder="کلمه عبور" name="password" autocomplete="off" />
+								<span class="btn btn-sm btn-icon position-absolute translate-middle top-50 end-0 me-n2" data-kt-password-meter-control="visibility">
+									<i class="ki-outline ki-eye-slash fs-2"></i>
+									<i class="ki-outline ki-eye fs-2 d-none"></i>
+								</span>
+							</div> *@
+							<!--end::Input wrapper-->
+							<!--begin::Meter-->
+							<div class="d-flex align-items-center mb-3 mt-5" data-kt-password-meter-control="highlight">
+								<div class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"></div>
+								<div class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"></div>
+								<div class="flex-grow-1 bg-secondary bg-active-success rounded h-5px me-2"></div>
+								<div class="flex-grow-1 bg-secondary bg-active-success rounded h-5px"></div>
+							</div>
+							<!--end::Meter-->
+						</div>
+						<!--end::Wrapper-->
+						<!--begin::Hint-->
+						<div class="text-muted">از 8 یا بیشتر کاراکتر با ترکیبی از حروف، اعداد و نمادها استفاده کنید.</div>
+						<!--end::Hint-->
+					</div>
+					<!--end::Input group=-->
+					<!--end::Input group=-->
+					<div class="fv-row mb-8">
+						<div class="form-group">
+							<label asp-for="ConfirmPassword" class="control-label"></label>
+							<input asp-for="ConfirmPassword" class="form-control" />
+							<span asp-validation-for="ConfirmPassword" class="text-danger"></span>
+						</div>
+						<!--begin::تکرار رمز عبور-->
+						@* <input placeholder="تکرار رمز عبور" name="confirm-password" type="password" autocomplete="off" class="form-control bg-transparent" /> *@
+						<!--end::تکرار رمز عبور-->
+					</div>
+					<!--end::Input group=-->
+					
+					<!--end::Accept-->
+					<!--begin::ثبت button-->
+					<div class="d-grid mb-10">
+						<button type="submit" id="kt_sign_up_submit" class="btn btn-primary">
+							<!--begin::Indicatیا label-->
+							<span class="indicator-label">ثبت نام</span>
+							<!--end::Indicatیا label-->
+							<!--begin::Indicatیا progress-->
+							<span class="indicator-progress">
+								لطفا صبر کنید...
+								<span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+							</span>
+							<!--end::Indicatیا progress-->
+						</button>
+					</div>
+					<!--end::ثبت button-->
+					<!--begin::ثبت نام-->
+					<div class="text-gray-500 text-center fw-semibold fs-6">
+						از قبل اکانت دارید
+						<a href="authentication/layouts/overlay/sign-in.html" class="link-primary fw-semibold">ورود</a>
+					</div>
+					<!--end::ثبت نام-->
+				</form>
+				<!--end::form-->
+			</div>
+			<!--end::Wrapper-->
+
+		</div>
+		<!--end::Content-->
+	</div>
+	<!--end::Wrapper-->
+</div>
+<!--end::Body-->
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/jquery/dist/jquery.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation/dist/jquery.validate.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.js"></script>

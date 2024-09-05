@@ -1,4 +1,13 @@
-﻿<div class="app-navbar flex-shrink-0 w-100 d-flex justify-content-between">
+﻿@using Microsoft.AspNetCore.Identity
+@inject UserManager<User> _UserManager
+@inject IHttpContextAccessor _Accessor
+@{
+    var user = await _UserManager.GetUserAsync(_Accessor.HttpContext.User);
+    var email = user?.Email;
+}
+
+
+<div class="app-navbar flex-shrink-0 w-100 d-flex justify-content-between">
 
 	<div class="app-navbar-item ms-3 ms-md-6">
 		<p class="p-0 m-0">مدیریت کارهای من</p>
@@ -22,10 +31,10 @@
 					<!--begin::کاربرname-->
 					<div class="d-flex flex-column">
 						<div class="fw-bold d-flex align-items-center fs-5">
-							جلالی
-							<span class="badge badge-light-success fw-bold fs-8 px-2 py-1 ms-2">حرفه ای</span>
+							@User.Identity.Name
+							<span class="badge badge-light-success fw-bold fs-8 px-2 py-1 ms-2">کاربر عادی</span>
 						</div>
-						<a href="#" class="fw-semibold text-muted text-hover-primary fs-7">max@kt.com</a>
+						<a href="#" class="fw-semibold text-muted text-hover-primary fs-7">@email</a>
 					</div>
 					<!--end::کاربرname-->
 				</div>

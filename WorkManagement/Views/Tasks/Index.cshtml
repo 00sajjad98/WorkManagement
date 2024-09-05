@@ -1,0 +1,125 @@
+﻿@model IEnumerable<WorkManagement.Models.Task>
+
+@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+
+<div class="app-main flex-column flex-row-fluid" id="kt_app_main">
+    <!--begin::Content wrapper-->
+    <div class="d-flex flex-column flex-column-fluid">
+        <!--begin::Toolbar-->
+        <div id="kt_app_toolbar" class="app-toolbar py-4 py-lg-8">
+            <!--begin::Toolbar container-->
+            <div id="kt_app_toolbar_container" class="app-container container-fluid d-flex flex-stack flex-wrap">
+                <!--begin::Toolbar wrapper-->
+                <div class="app-toolbar-wrapper d-flex flex-stack flex-wrap gap-4 w-100">
+                    <!--begin::Page title-->
+                    <div class="page-title d-flex flex-column justify-content-center gap-1 me-3">
+                        <!--begin::Title-->
+                        <h1 class="page-heading d-flex flex-column justify-content-center text-gray-900 fw-bold fs-3 m-0">لیست کارهای من</h1>
+                        <!--end::Title-->
+
+                    </div>
+                    <!--end::Page title-->
+                    <!--begin::Actions-->
+                    <div class="d-flex align-items-center gap-2 gap-lg-3">
+                        <a  class="btn btn-flex btn-primary h-40px fs-7 fw-bold" asp-action="Create" asp-controller="Tasks">کارجدید</a>
+                    </div>
+                    <!--end::Actions-->
+                </div>
+                <!--end::Toolbar wrapper-->
+            </div>
+            <!--end::Toolbar container-->
+        </div>
+        <!--end::Toolbar-->
+        <!--begin::Content-->
+        <div id="kt_app_content" class="app-content flex-column-fluid" style="padding:0!important">
+            <!--begin::Content container-->
+            <div id="kt_app_content_container" class="app-container container-fluid">
+                <!--begin::کارت-->
+                <div class="card">
+                    <!--begin::کارت header-->
+                    <!--end::کارت header-->
+                    <!--begin::کارت body-->
+                    <div class="card-body pt-0">
+                        <!--begin::Table-->
+                        <div id="kt_customers_table_wrapper" class="dt-container dt-bootstrap5 dt-empty-footer">
+                            <div id="" class="table-responsive">
+                                <table class="table align-middle table-row-dashed fs-6 gy-5 dataTable" id="kt_customers_table" style="width: 1062.5px;">
+                                    <colgroup><col data-dt-column="0" style="width: 36.3906px;"><col data-dt-column="1" style="width: 162.25px;"><col data-dt-column="2" style="width: 208.234px;"><col data-dt-column="3" style="width: 162.25px;"><col data-dt-column="4" style="width: 162.25px;"><col data-dt-column="5" style="width: 207.594px;"><col data-dt-column="6" style="width: 123.531px;"></colgroup>
+                                    <thead>
+                                    <tr class="text-center text-gray-500 fw-bold fs-7 text-uppercase gs-0" role="row">
+                                        <th class="text-center min-w-125px dt-orderable-asc dt-orderable-desc" data-dt-column="1" rowspan="1" colspan="1" aria-label="مشتری نام: Activate to sort" tabindex="0"><span class="dt-column-title" role="button">@Html.DisplayNameFor(model => model.Title)</span><span class="dt-column-order"></span></th>
+                                        <th class="text-center min-w-125px dt-orderable-asc dt-orderable-desc" data-dt-column="2" rowspan="1" colspan="1" aria-label="ایمیل: Activate to sort" tabindex="0"><span class="dt-column-title" role="button">@Html.DisplayNameFor(model => model.SaveForThisDate)</span><span class="dt-column-order"></span></th>
+                                        <th class="text-center min-w-125px dt-orderable-asc dt-orderable-desc" data-dt-column="3" rowspan="1" colspan="1" aria-label="وضعیت: Activate to sort" tabindex="0"><span class="dt-column-title" role="button">                @Html.DisplayNameFor(model => model.IsCompleted)</span><span class="dt-column-order"></span></th>
+                                        <th class="text-center text-end min-w-70px dt-orderable-none" data-dt-column="6" rowspan="1" colspan="1" aria-label="عملیات"><span class="dt-column-title">عملیات</span><span class="dt-column-order"></span></th>
+                                    </tr>
+                                    </thead>
+                                    <tbody class="fw-semibold text-gray-600">
+                                    
+                                    @foreach (var item in Model)
+                                    {
+
+                                        <tr class="text-center" id="@item.TaskId">
+                                            <td>
+                                                @Html.DisplayFor(modelItem => item.Title)
+                                            </td>
+                                            <td>
+                                                @item.SaveForThisDate?.Date.ToString("yyyy-MM-dd")
+                                            </td>
+                                            <td>
+                                                @if (item.IsCompleted == true)
+                                                {
+                                                    <div class="badge badge-light-success">به اتمام رسیده</div>
+
+                                                }
+                                                else
+                                                {
+                                                    <div class="badge badge-light-danger">در حال اجرا</div>
+
+                                                }
+                                                <!--begin::Badges-->
+                                                <!--end::Badges-->
+                                            </td>
+                                            <td>
+                                                <a class="btn btn-icon btn-active-light-danger w-30px h-30px" asp-action="DeleteConfirmed" asp-controller="Tasks" asp-route-id="@item.TaskId">
+                                                        <p style="display:none">@item.TaskId</p>
+                                                    <!--begin::Svg Icon | path: icons/duotune/general/gen027.svg-->
+                                                    <span class="svg-icon svg-icon-3">
+                                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                                            <path d="M5 9C5 8.44772 5.44772 8 6 8H18C18.5523 8 19 8.44772 19 9V18C19 19.6569 17.6569 21 16 21H8C6.34315 21 5 19.6569 5 18V9Z" fill="currentColor"></path>
+                                                            <path opacity="0.5" d="M5 5C5 4.44772 5.44772 4 6 4H18C18.5523 4 19 4.44772 19 5V5C19 5.55228 18.5523 6 18 6H6C5.44772 6 5 5.55228 5 5V5Z" fill="currentColor"></path>
+                                                            <path opacity="0.5" d="M9 4C9 3.44772 9.44772 3 10 3H14C14.5523 3 15 3.44772 15 4V4H9V4Z" fill="currentColor"></path>
+                                                        </svg>
+                                                    </span>
+                                                    <!--end::Svg Icon-->
+                                                </a>
+                                            </td>
+                                        </tr>
+
+                                    }
+                                    </tbody>
+                                    <!--end::Table body-->
+                                    <tfoot></tfoot>
+                                </table>
+                            </div>
+                        </div>
+                        <!--end::Table-->
+                    </div>
+                    <!--end::کارت body-->
+                </div>
+                <!--end::کارت-->
+                <!--begin::Modals-->
+                <!--begin::Modal - مشتریان - افزودن-->
+            </div>
+            <!--end::Content container-->
+        </div>
+        <!--end::Content-->
+    </div>
+    <!--end::Content wrapper-->
+
+</div>
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/jquery/dist/jquery.js"></script>

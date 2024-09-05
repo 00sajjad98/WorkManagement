@@ -1,0 +1,139 @@
+﻿@model WorkManagement.Models.Task
+
+@{
+    ViewData["Title"] = "Create";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+<link href="~/js/jalalidatepicker.css" rel="stylesheet" />
+<link href="~/js/jalalidatepicker.min.css" rel="stylesheet" />
+<script src="~/js/jalalidatepicker.min.js"></script>
+<script src="~/js/jalalidatepicker.js"></script>
+<div class="d-flex flex-column flex-column-fluid">
+    <!--begin::Toolbar-->
+    <div id="kt_app_toolbar" class="app-toolbar py-4 py-lg-8">
+        <!--begin::Toolbar container-->
+        <div id="kt_app_toolbar_container" class="app-container container-fluid d-flex flex-stack flex-wrap">
+            <!--begin::Toolbar wrapper-->
+            <div class="app-toolbar-wrapper d-flex flex-stack flex-wrap gap-4 w-100">
+                <!--begin::Page title-->
+                <div class="page-title d-flex flex-column justify-content-center gap-1 me-3">
+                    <!--begin::Title-->
+                    <h1 class="page-heading d-flex flex-column justify-content-center text-gray-900 fw-bold fs-3 m-0">افزودن کار جدید</h1>
+                    <!--end::Title-->
+                </div>
+                <!--end::Page title-->
+                <!--begin::Actions-->
+                <!--end::Actions-->
+            </div>
+            <!--end::Toolbar wrapper-->
+        </div>
+        <!--end::Toolbar container-->
+    </div>
+    <!--end::Toolbar-->
+    <!--begin::Content-->
+    <div id="kt_app_content" class="app-content flex-column-fluid">
+        <!--begin::Content container-->
+        <div id="kt_app_content_container" class="app-container container-fluid">
+            <!--begin::form-->
+            <form id="kt_ecommerce_add_product_form" class="form d-flex flex-column flex-lg-row" asp-action="Create" asp-controller="Tasks">
+                <!--begin::کناری column-->
+                <!--end::کناری column-->
+                <!--begin::اصلی column-->
+                <div class="d-flex flex-column flex-row-fluid gap-7 gap-lg-10">
+                    <!--begin:::Tabs-->
+                    <!--end:::Tabs-->
+                    <!--begin::Tab content-->
+                    <div class="tab-content">
+                        <!--begin::Tab pane-->
+                        <div class="tab-pane fade show active" id="kt_ecommerce_add_product_general" role="tab-panel">
+                            <div class="d-flex flex-column gap-7 gap-lg-10">
+                                <!--begin::عمومی options-->
+                                <div class="card card-flush py-4">
+                                    <!--begin::کارت header-->
+                                    <!--end::کارت header-->
+                                    <!--begin::کارت body-->
+                                    <div class="card-body pt-0 row">
+                                        <!--begin::Input group-->
+                                        <div class="mb-10 fv-row col-3">
+                                            <!--begin::Tags-->
+                                            <label asp-for="Title" class="control-label"></label>
+                                            <!--end::Tags-->
+                                            <!--begin::Input-->
+                                            <input asp-for="Title" class="form-control" />
+                                            <!--end::Input-->
+                                            <!--begin::توضیحات-->
+                                            <!--end::توضیحات-->
+                                        </div>
+                                        <div class="col-6"></div>
+                                        <div class="col-3">
+                                            <div class="form-group">
+                                                <label asp-for="SaveForThisDate" class="control-label"></label>
+                                                <input type="text" name="SaveForThisDate" data-jdp class="form-control" />
+                                                <span asp-validation-for="SaveForThisDate" class="text-danger"></span>
+                                            </div>
+                                        </div>
+                                        <!--end::Input group-->
+                                        <!--begin::Input group-->
+                                        <div class="col-12">
+                                            <!--begin::Tags-->
+
+                                            <label asp-for="Description" class="control-label"></label>
+                                            <!--end::Tags-->
+                                            <!--begin::or-->
+                                            <textarea  class="form-control" asp-for="Description"></textarea>
+                                            <!--end::or-->
+                                            <span asp-validation-for="Description" class="text-danger"></span>
+                                            <!--begin::توضیحات-->
+                                            <!--end::توضیحات-->
+                                        </div>
+                                        
+                                       
+                                        <!--end::Input group-->
+                                    </div>
+                                    <!--end::کارت header-->
+                                </div>
+                                <!--end::عمومی options-->
+
+                            </div>
+                        </div>
+                        <!--end::Tab pane-->
+
+                    </div>
+                    <!--end::Tab content-->
+                    <div class="d-flex justify-content-end">
+                        <!--begin::Button-->
+                        <a href="apps/ecommerce/catalog/products.html" id="kt_ecommerce_add_product_cancel" class="btn btn-light me-5">انصراف</a>
+                        <!--end::Button-->
+                        <!--begin::Button-->
+                        <button type="submit" id="kt_ecommerce_add_product_submit" class="btn btn-primary">
+                            <span class="indicator-label">ذخیره تغییرات</span>
+                            <span class="indicator-progress">
+                                لطفا صبر کنید...
+                                <span class="spinner-border spinner-border-sm align-middle ms-2"></span>
+                            </span>
+                        </button>
+                        <!--end::Button-->
+                    </div>
+                </div>
+                <!--end::اصلی column-->
+            </form>
+            <!--end::form-->
+        </div>
+        <!--end::Content container-->
+    </div>
+    <!--end::Content-->
+</div>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/jquery/dist/jquery.js"></script>
+<script>
+    jalaliDatepicker.startWatch({
+        dayRendering: function (dayOptions, input) {
+            return {
+                isHollyDay: dayOptions.month == 1 && dayOptions.day <= 4,
+                // isValid = false, امکان غیر فعال کردن روز
+                // className = "nowruz" امکان افزودن کلاس برای درج استایل به روز
+            }
+        }
+    });
+</script>

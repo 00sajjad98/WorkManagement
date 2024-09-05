@@ -22,6 +22,7 @@ builder.Services.AddIdentity<User, IdentityRole>(option =>
     option.User.AllowedUserNameCharacters = String.Empty; ;
 }).AddEntityFrameworkStores<ApplicationDbContext>().AddDefaultTokenProviders();
 builder.Services.AddScoped<IAlertService, AlertService>();
+builder.Services.AddScoped<IDateTimeConverterService, DateTimeConverterService>();
 
 var app = builder.Build();
 

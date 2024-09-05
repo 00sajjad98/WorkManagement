@@ -97,7 +97,10 @@
 			<!--end::Menu item-->
 			<!--begin::Menu item-->
 			<div class="menu-item px-5">
-				<a href="authentication/layouts/corporate/sign-in.html" class="menu-link px-5">خروج</a>
+				<form asp-action="SignOut" asp-controller="Authentication" method="post">
+				<button  type="submit" class="menu-link px-5 btn">خروج</button>
+
+				</form>
 			</div>
 			<!--end::Menu item-->
 		</div>

@@ -68,7 +68,7 @@ namespace WorkManagement.Controllers
 					if (result.Succeeded)
 					{
 						TempData["alert"] = _alertService.ShowAlert(SweetAlertIcon.success, "پیغام موفقیت آمیز", "ثبت نام با موفقیت انجام شد");
-						return Redirect("/");
+						return Redirect("/Login");
 					}
 					else
 					{
@@ -145,10 +145,26 @@ namespace WorkManagement.Controllers
 			}
 
 
-		#endregion
+        #endregion
 
-		#region CheckEmailExists
-		[HttpPost]
+
+        #region Sign Out
+
+        [HttpPost]
+        [Route("SignOut")]
+        public async Task<IActionResult> SignOut()
+        {
+            if (_signInManager.IsSignedIn(User))
+            {
+                await _signInManager.SignOutAsync();
+            }
+
+            return Redirect("/Login");
+        }
+        #endregion
+
+        #region CheckEmailExists
+        [HttpPost]
 		public bool CheckEmailExists(string EmailAddress)
 		{
 			if (_context.Users.Any(e => e.Email == EmailAddress))

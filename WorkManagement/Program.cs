@@ -23,6 +23,14 @@ builder.Services.AddIdentity<User, IdentityRole>(option =>
 }).AddEntityFrameworkStores<ApplicationDbContext>().AddDefaultTokenProviders();
 builder.Services.AddScoped<IAlertService, AlertService>();
 builder.Services.AddScoped<IDateTimeConverterService, DateTimeConverterService>();
+builder.Services.ConfigureApplicationCookie(options =>
+{
+    options.Cookie.HttpOnly = false;
+    options.LoginPath = "/Login";
+    options.AccessDeniedPath = "/NotFound";
+    options.ExpireTimeSpan = TimeSpan.FromDays(30);
+    options.LogoutPath = "/SignOut";
+});
 
 var app = builder.Build();
 
@@ -38,7 +46,7 @@ app.UseHttpsRedirection();
 app.UseStaticFiles();
 
 app.UseRouting();
-
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllerRoute(

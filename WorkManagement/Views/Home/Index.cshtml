@@ -44,7 +44,7 @@
 			<!--begin::Text-->
 			<span class="text-muted fw-semibold fs-5">
 				<div class="row">
-					@foreach (var item in Model.Where(e=>e.IsCompleted==false).ToList())
+					@foreach (var item in Model.Where(e=>e.IsCompleted==false).OrderBy(e=>e.SaveForThisDate).ToList())
 					{
 						<div class="col-12 col-md-6 col-lg-4">
 							<div class="card mb-5 mb-xxl-8">
@@ -152,7 +152,7 @@
 	</div>
 	<!--end::Heading-->
 	<!--begin::Body-->
-	<div id="kt_support_1_2" class="fs-6 ms-10 collapse " style="">
+	<div id="kt_support_1_2" class="fs-6 ms-10 collapse show" style="">
 		<!--begin::Block-->
 		<div class="mb-4">
 			<!--begin::Text-->

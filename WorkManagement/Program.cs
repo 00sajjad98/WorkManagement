@@ -23,6 +23,8 @@ builder.Services.AddIdentity<User, IdentityRole>(option =>
 }).AddEntityFrameworkStores<ApplicationDbContext>().AddDefaultTokenProviders();
 builder.Services.AddScoped<IAlertService, AlertService>();
 builder.Services.AddScoped<IDateTimeConverterService, DateTimeConverterService>();
+builder.Services.AddScoped<IEmailSender, EmailSender>();
+builder.Services.AddScoped<IRenderViewService, RenderViewService>();
 builder.Services.ConfigureApplicationCookie(options =>
 {
     options.Cookie.HttpOnly = false;
